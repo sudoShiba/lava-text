@@ -1,0 +1,43 @@
+{
+  "name": "@sudoshiba/lava-text",
+  "version": "1.0.0",
+  "description": "Text with a slowly moving colour gradient. Plain CSS, plus a tiny React component.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./lava-text.css": "./lava-text.css"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lava-text.css"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sudoShiba/lava-text.git"
+  },
+  "license": "MIT"
+}

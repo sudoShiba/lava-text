@@ -1,0 +1,33 @@
+/* lava-text: text with a slowly moving colour gradient.
+ *
+ * Plain CSS, no framework needed:
+ *   <h1 class="lava-text">SongShare</h1>
+ *
+ * Tweak per element with custom properties:
+ *   --lava-colors:   the gradient stops (first and last should match for a seamless loop)
+ *   --lava-duration: time for one full loop
+ */
+.lava-text {
+  --lava-colors: #1db954, #ff5500, #ff0000, #fa243c, #1db954;
+  --lava-duration: 5s;
+
+  background: linear-gradient(to right, var(--lava-colors));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: lava-text-shift var(--lava-duration) linear infinite;
+}
+
+@keyframes lava-text-shift {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lava-text {
+    animation: none;
+  }
+}
