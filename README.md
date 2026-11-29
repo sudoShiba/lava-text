@@ -1,37 +1,102 @@
-# lava-text
+<div align="center">
 
-Text with a slowly moving colour gradient. Plain CSS, plus a tiny React component. No build step, no dependencies.
+<img src="https://raw.githubusercontent.com/sudoShiba/lava-text/main/assets/preview.svg" alt="lava-text" width="560">
 
-## React
+**Text with a slowly moving colour gradient.**
+Pure CSS, plus a tiny optional React component. No build step, no dependencies.
+
+[![npm](https://img.shields.io/npm/v/@sudoshiba/lava-text?color=ec4899)](https://www.npmjs.com/package/@sudoshiba/lava-text)
+[![license](https://img.shields.io/npm/l/@sudoshiba/lava-text?color=8b5cf6)](LICENSE)
+![types](https://img.shields.io/badge/types-included-f97316)
+
+</div>
+
+## Install
 
 ```bash
-npm install github:sudoShiba/lava-text#v1.0.0
+npm install @sudoshiba/lava-text
 ```
+
+## Usage
 
 ```tsx
 import { LavaText } from "@sudoshiba/lava-text"
-import "@sudoshiba/lava-text/lava-text.css"
+import "@sudoshiba/lava-text/lava-text.css" // once, e.g. in your root layout
 
-<LavaText as="h1">Roberto's Tools</LavaText>
-<LavaText colors={["#f97316", "#ec4899", "#8b5cf6"]} duration={3}>Custom colours</LavaText>
+const colors = ["#f97316", "#ec4899", "#8b5cf6"]
+
+export default function Hero() {
+  return <LavaText as="h1" colors={colors}>Ship something warm</LavaText>
+}
 ```
 
-Props: `as` (default `span`), `colors`, `duration` (seconds, default 5), plus any normal element props. The first colour is repeated at the end so the loop has no seam.
+### Colours
 
-## Plain HTML
+No palette is built in: you always pass your own. Pass any list of CSS colours. Order matters: the gradient flows through them in sequence, and the first colour is repeated at the end so the loop never jumps.
 
-Copy `lava-text.css` (or link it) and add the class:
+```tsx
+<LavaText colors={["#f97316", "#ec4899", "#8b5cf6"]}>Sunset</LavaText>
+
+<LavaText colors={["hsl(190 90% 50%)", "oklch(70% 0.2 300)"]} duration={8}>
+  Slow and cool
+</LavaText>
+```
+
+A single colour works too, but you'll want at least two to see movement.
+
+### Props
+
+| Prop        | Type                 | Default          | Description                                           |
+| ----------- | -------------------- | ---------------- | ----------------------------------------------------- |
+| `colors`    | `readonly string[]`  | required         | Gradient colours, any CSS colour syntax.              |
+| `duration`  | `number`             | `5`              | Seconds for one full loop. Must be greater than 0.    |
+| `paused`    | `boolean`            | `false`          | Freeze the animation.                                 |
+| `as`        | `ElementType`        | `"span"`         | Element or component to render.                       |
+| `className` | `string`             |                  | Added next to `lava-text`.                            |
+| `style`     | `CSSProperties`      |                  | Merged last, so it can override the CSS variables.    |
+
+Every other prop is passed to the rendered element and typed according to `as`.
+
+## Plain CSS / HTML
+
+No React needed. Link `lava-text.css` and add the class:
 
 ```html
-<h1 class="lava-text">SongShare</h1>
-<h1 class="lava-text" style="--lava-duration: 2s; --lava-colors: #1db954, #ff5500, #1db954">Fast</h1>
+<link rel="stylesheet" href="node_modules/@sudoshiba/lava-text/lava-text.css">
+
+<h1 class="lava-text" style="--lava-colors: #f97316, #ec4899, #f97316">Hello</h1>
+
+<h1 class="lava-text"
+    style="--lava-duration: 3s; --lava-colors: #f97316, #ec4899, #8b5cf6, #f97316">
+  Custom
+</h1>
 ```
+
+| Custom property   | Default                                  | Description                                            |
+| ----------------- | ---------------------------------------- | ------------------------------------------------------ |
+| `--lava-colors`   | none (text keeps its colour)             | Gradient stops. Repeat the first colour at the end.    |
+| `--lava-duration` | `5s`                                     | Time for one full loop.                                |
+
+Add `lava-text--paused` to freeze the animation.
+
+Want the effect only on hover or keyboard focus (links, buttons)? Use `lava-text-hover` instead of `lava-text`:
+
+```html
+<a class="lava-text-hover" href="/about">About</a>
+```
+
+## Accessibility
+
+- The animation stops for users with `prefers-reduced-motion: reduce`.
+- Text stays real text: selectable, searchable and readable by screen readers.
+- Check contrast for every colour in your palette against your background.
 
 ## Notes
 
-- `prefers-reduced-motion` stops the animation.
-- The keyframes are called `lava-text-shift`, so they don't clash with an existing `lavaLamp` animation.
+- Uses `background-clip: text`, supported in all current browsers.
+- Keyframes are named `lava-text-shift`, so they won't clash with other animations.
+- Works in server components: the component has no hooks or client state.
 
 ## License
 
-MIT
+[MIT](LICENSE)

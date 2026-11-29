@@ -3,20 +3,27 @@
  * Plain CSS, no framework needed:
  *   <h1 class="lava-text">SongShare</h1>
  *
- * Tweak per element with custom properties:
- *   --lava-colors:   the gradient stops (first and last should match for a seamless loop)
+ * Only on hover/focus: use class="lava-text-hover" instead.
+ *
+ * Configure per element with custom properties (set them on your own element/rule, not here):
+ *   --lava-colors:   the gradient stops, e.g. #f97316, #ec4899, #f97316
+ *                    (first and last should match for a seamless loop).
+ *                    Not set: the text keeps its normal colour.
  *   --lava-duration: time for one full loop
  */
-.lava-text {
-  --lava-colors: #1db954, #ff5500, #ff0000, #fa243c, #1db954;
+.lava-text,
+.lava-text-hover {
   --lava-duration: 5s;
+}
 
-  background: linear-gradient(to right, var(--lava-colors));
+.lava-text,
+.lava-text-hover:hover,
+.lava-text-hover:focus-visible {
+  background: linear-gradient(to right, var(--lava-colors, currentColor, currentColor));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent;
   animation: lava-text-shift var(--lava-duration) linear infinite;
 }
 
@@ -26,8 +33,16 @@
   }
 }
 
+.lava-text[data-paused],
+.lava-text.lava-text--paused,
+.lava-text-hover.lava-text--paused:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .lava-text {
+  .lava-text,
+  .lava-text-hover:hover,
+  .lava-text-hover:focus-visible {
     animation: none;
   }
 }
