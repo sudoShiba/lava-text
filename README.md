@@ -90,6 +90,8 @@ Want the effect only on hover or keyboard focus (links, buttons)? Use `lava-text
 
 In React that is the `hover` prop.
 
+Adding a transition (a scale on hover, say)? List the properties, e.g. `transition: transform 0.3s`, not `transition: all`. With `all`, the text colour fades back in from transparent when the hover ends, so the text goes dark for a moment.
+
 From a CDN, no install needed:
 
 ```html
