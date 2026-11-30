@@ -13,6 +13,8 @@ export type LavaTextOwnProps<T extends ElementType = "span"> = {
   duration?: number
   /** Freeze the animation. @default false */
   paused?: boolean
+  /** Only animate while hovered or focused (links, buttons). @default false */
+  hover?: boolean
 }
 
 export type LavaTextProps<T extends ElementType = "span"> = LavaTextOwnProps<T> &

@@ -1,6 +1,6 @@
 {
   "name": "@sudoshiba/lava-text",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Text with a slowly moving colour gradient. Plain CSS, plus a tiny React component.",
   "author": "Roberto Zunica",
   "license": "MIT",

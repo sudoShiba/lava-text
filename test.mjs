@@ -38,4 +38,8 @@ assert.ok(render({ duration: NaN }).includes("--lava-duration:5s"))
 assert.ok(render({ paused: true }).includes("data-paused"))
 assert.ok(!render({}).includes("data-paused"))
 
+// hover renders the hover-only class
+assert.match(render({ hover: true, colors: ["#111"] }), /class="lava-text-hover"/)
+assert.ok(!render({ hover: true }).includes('class="lava-text"'))
+
 console.log("ok")

@@ -35,6 +35,7 @@
 
 .lava-text[data-paused],
 .lava-text.lava-text--paused,
+.lava-text-hover[data-paused]:hover,
 .lava-text-hover.lava-text--paused:hover {
   animation-play-state: paused;
 }

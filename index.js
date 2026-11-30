@@ -11,6 +11,7 @@ export function LavaText({
   colors,
   duration = DEFAULT_DURATION,
   paused = false,
+  hover = false,
   className,
   style,
   children,
@@ -26,7 +27,7 @@ export function LavaText({
     Tag,
     {
       ...rest,
-      className: ["lava-text", className].filter(Boolean).join(" "),
+      className: [hover ? "lava-text-hover" : "lava-text", className].filter(Boolean).join(" "),
       "data-paused": paused ? "" : undefined,
       style: {
         "--lava-colors": stops,

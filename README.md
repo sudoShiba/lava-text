@@ -37,6 +37,8 @@ No palette is built in: you always pass your own. Pass any list of CSS colours. 
 ```tsx
 <LavaText colors={["#f97316", "#ec4899", "#8b5cf6"]}>Sunset</LavaText>
 
+<LavaText as="a" href="/about" hover colors={["#f97316", "#ec4899"]}>About</LavaText>
+
 <LavaText colors={["hsl(190 90% 50%)", "oklch(70% 0.2 300)"]} duration={8}>
   Slow and cool
 </LavaText>
@@ -51,6 +53,7 @@ A single colour works too, but you'll want at least two to see movement.
 | `colors`    | `readonly string[]`  | required         | Gradient colours, any CSS colour syntax.              |
 | `duration`  | `number`             | `5`              | Seconds for one full loop. Must be greater than 0.    |
 | `paused`    | `boolean`            | `false`          | Freeze the animation.                                 |
+| `hover`     | `boolean`            | `false`          | Only animate on hover or focus (links, buttons).      |
 | `as`        | `ElementType`        | `"span"`         | Element or component to render.                       |
 | `className` | `string`             |                  | Added next to `lava-text`.                            |
 | `style`     | `CSSProperties`      |                  | Merged last, so it can override the CSS variables.    |
@@ -83,6 +86,14 @@ Want the effect only on hover or keyboard focus (links, buttons)? Use `lava-text
 
 ```html
 <a class="lava-text-hover" href="/about">About</a>
+```
+
+In React that is the `hover` prop.
+
+From a CDN, no install needed:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sudoshiba/lava-text@1/lava-text.css">
 ```
 
 ## Accessibility
