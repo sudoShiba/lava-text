@@ -110,6 +110,15 @@ From a CDN, no install needed:
 - Keyframes are named `lava-text-shift`, so they won't clash with other animations.
 - Works in server components: the component has no hooks or client state.
 
+## Releasing
+
+Published from GitHub Actions with [npm trusted publishing](https://docs.npmjs.com/trusted-publishers): no npm token is stored anywhere, and every release gets a provenance statement on npm. The trusted publisher is set on npmjs.com (package settings → Trusted Publisher → GitHub Actions, workflow `publish.yml`).
+
+1. Bump `version` in `package.json` and commit.
+2. `git tag vX.Y.Z && git push --follow-tags`
+
+The workflow (`.github/workflows/publish.yml`) checks that the tag matches `package.json`, runs `npm test` and publishes. It can also be run by hand from the Actions tab to publish the current version.
+
 ## License
 
 [MIT](LICENSE)
