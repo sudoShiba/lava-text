@@ -1,0 +1,32 @@
+# Publish to npm with trusted publishing (OIDC): no npm token anywhere.
+# npmjs.com -> @sudoshiba/lava-text -> Settings -> Trusted Publisher:
+#   GitHub Actions, user sudoShiba, repo lava-text, workflow publish.yml
+#
+# Release: bump "version" in package.json, commit, `git tag vX.Y.Z && git push --follow-tags`.
+# Or run it by hand (Actions -> Publish -> Run workflow) to publish the current version.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets npm verify this workflow (trusted publishing + provenance)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24 # ships npm 11, which supports trusted publishing
+          registry-url: https://registry.npmjs.org
+      - name: Tag matches package.json version
+        if: github.ref_type == 'tag'
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm test
+      - run: npm publish
